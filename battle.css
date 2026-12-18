@@ -35,7 +35,8 @@ article+article{height:clamp(6px,1.15vh,12px);padding:1px;width:73%}
 #touch button:active{background:#c52042;color:white}
 #ok:disabled{opacity:.45;cursor:default}
 #edit svg{width:100%;height:100%}
-#alert{top:71%}
+#alert{top:70%}
+#status{position:absolute;top:18%;right:5%;z-index:2;max-width:42%;text-align:right;pointer-events:none;color:#ffda91;text-transform:uppercase;font:bold clamp(11px,1vw,18px) Barlow;letter-spacing:.045em;text-shadow:1px 2px 3px black}
 #message{top:24%;left:6%;transform:none;font-size:clamp(20px,2.7vw,52px)}
 @media(pointer:coarse),(max-width:900px){
 #touch{display:block}#hints,#powers kbd,#swap kbd{display:none}
@@ -44,4 +45,5 @@ article+article{height:clamp(6px,1.15vh,12px);padding:1px;width:73%}
 #powers{gap:6px}#powers small{display:none}#powers .tool{width:min(11vw,12vh)}
 #pause{height:30px;min-width:30px}.meters span{font-size:10px}
 }
-@media(orientation:portrait){#bottom{bottom:24%}#message{top:27%}.meters{width:41%}}
+@media(orientation:portrait){#bottom{bottom:24%}#message{top:27%}.meters{width:41%}#alert{top:61%}}
+@media(orientation:landscape) and (max-height:510px){#alert{top:63%}#status{top:20%}}

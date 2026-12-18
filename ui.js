@@ -90,7 +90,7 @@ function edit(){
  document.querySelectorAll('.tabs button').forEach((el,i)=>el.onclick=()=>{idx=i;refresh()})
  document.querySelectorAll('.gadget').forEach((el,i)=>el.onclick=()=>{
  let k=copy[idx],j=k.indexOf(i)
- if(j>=0)k.splice(j,1);else if(k.length<3)k.push(i);else k[2]=i
+  if(j>=0)k.splice(j,1);else if(k.length<3)k.push(i);else k[2]=i
  refresh()
  })
  $('#ok').disabled=copy.some(k=>k.length!==3)
@@ -191,6 +191,11 @@ function updateHud(){
  }
  $('#left span').textContent=Math.ceil(m.p.hp)+' HP'
  $('#right span').textContent=(m.phase?'II':'I')+' · '+Math.ceil(b.hp)+' HP'
+ const effects=[
+  [m.disarm,'Disarmed'],[m.weak,'Weakened'],[m.seal,'Time seal'],[m.dome,'Guard dome'],
+  [b.stun,'Staggered'],[m.counter,'Counter stance']
+ ]
+ $('#status').textContent=effects.filter(([t])=>t>0).map(([t,label])=>label+' '+Math.ceil(t)+'s').join('  ·  ')
  const a=$('#alert'),w=m.wind
  a.hidden=!w
  if(w){a.textContent=w.name+'  ·  '+(w.red?'Dodge':'Parry');a.style.color=w.red?'#ff4c5e':'#65edff';a.style.setProperty('--fill',100*(1-w.left/w.total)+'%')}

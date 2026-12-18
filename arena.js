@@ -249,7 +249,7 @@ function createArena(container){
   const t=m.time,w=hero?null:m.wind,wind=w?1-w.left/w.total:0
   let run=sin(t*14)*f.speed,block=hero&&m.block,roll=hero&&m.dodge>0
   let a=hero&&m.attack||{},frac=a.duration?1-m.lock/a.duration:0,swing=hero?sin(pi*frac):sin(pi*f.swing/.36)
-  let jump=w?.id==='dive'?sin(wind*pi)*3.8:0
+  let jump=w?.id==='dive'?sin(wind*pi)*1.85:0
   base.position.set(f.x,0,f.z)
   let aim=w?.id==='lance'?w.v:axis(f,other)
   base.rotation.y=Math.atan2(aim.x,aim.z)
@@ -289,6 +289,7 @@ function createArena(container){
  const marker=gem(scene,'!#ffffff',0,3,0,.092,.188,.092)
  function warnings(m){
   const w=m.wind,b=m.b
+  marker.visible=w?.id!=='dive'
   marker.position.set(b.x,3.77+sin(m.time*4)*.08,b.z)
   marker.material=mat(w?w.red?'!#ff3a52':'!#4cffff':'!#ffffff')
   warning.visible=border.visible=path.visible=meteor.visible=false
@@ -365,10 +366,11 @@ function createArena(container){
   })
   let angle=Math.atan2(p.x-b.x,p.z-b.z),delta=Math.atan2(sin(angle-theta),cos(angle-theta))
   theta+=delta*(first?1:1-Math.exp(-dt*11))
-  const gap=dist(b,p),back=5.1+Math.min(gap*.16,2.1),side=cam.aspect<1?1.45:3.5
-  cam.position.set(p.x+back*sin(theta)+side*cos(theta),2.58+Math.max(0,4-gap)*.46,p.z+back*cos(theta)-side*sin(theta))
+  const lift=m.wind?.id==='dive'?sin(pi*m.wind.left/m.wind.total):0
+  const gap=dist(b,p),back=5.1+Math.min(gap*.16,2.1)+lift*3.5,side=cam.aspect<1?1.45:3.5
+  cam.position.set(p.x+back*sin(theta)+side*cos(theta),2.58+Math.max(0,4-gap)*.46+lift*1.1,p.z+back*cos(theta)-side*sin(theta))
   let jitter=m.shake*(Math.random()-.5)
-  cam.lookAt(p.x+(b.x-p.x)*.62+jitter,1.15+jitter,p.z+(b.z-p.z)*.62)
+  cam.lookAt(p.x+(b.x-p.x)*.62+jitter,1.15+jitter+lift*1.15,p.z+(b.z-p.z)*.62)
   for(let p of rail)p.visible=cam.position.distanceTo(p.position)>5.7
   container.style.backgroundPosition=(50+sin(theta)*28)+'% 46%'
   renderer.render(scene,cam);first=false
