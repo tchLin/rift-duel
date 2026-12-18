@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="battle.css">
 <link rel="icon" href="assets/mark.svg">
 <script defer src="vendor/three.min.js"></script>
+<script defer src="fighters.js"></script>
 <script defer src="arena.js"></script>
 <script defer src="combat.js"></script>
 <script defer src="ui.js"></script>
@@ -24,7 +25,7 @@
   <div class="title"><h1>Select <span>Boss</span></h1><button id="info"><i data-icon="info"></i>Boss Intel</button></div>
   <div id="roster" aria-label="Choose your opponent"></div>
   <section id="loadout">
-    <div class="pilot"><div class="avatar"></div><div><small>Your fighter</small><h2>Bolt</h2></div></div>
+    <div class="pilot"><div class="avatar"><img src="assets/image.png" alt=""></div><div><small>Your fighter</small><h2>Doraemon</h2></div></div>
     <div class="kit"><div><small>Gadget preset</small><button id="edit"><b id="presetName"></b><i data-icon="edit"></i></button></div>
       <div id="tools"></div></div>
     <button class="cta" id="begin">Start Battle<i data-icon="chev"></i></button>
@@ -35,7 +36,7 @@
 <section id="game" hidden>
   <div id="scene"></div>
   <div id="hud">
-    <div class="meters" id="left"><div>Bolt <span></span></div><article><u></u></article><article><u></u></article></div>
+    <div class="meters" id="left"><div>Doraemon <span></span></div><article><u></u></article><article><u></u></article></div>
     <button id="pause" aria-label="Pause"><i data-icon="pause"></i></button>
     <div class="meters" id="right"><div><b></b><span></span></div><article><u></u></article><article><u></u></article></div>
   </div>

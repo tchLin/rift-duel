@@ -40,14 +40,14 @@ h1:after{content:'';display:inline-block;width:.73em;height:.68em;transform:skew
 .card.active{box-shadow:0 0 21px #ff143550,0 14px 32px #000b;transform:scale(1.03,1.045);background:var(--red);z-index:1}
 .frame{position:absolute;overflow:hidden;inset:1px;z-index:-1;background:#101118}
 .active .frame{inset:3px}
-.art{position:absolute;inset:0 -9%;transform:skew(5deg);background:url(assets/roster.png) var(--pos) center/500% 100%;filter:saturate(.83) brightness(.86);transition:filter .3s,scale .35s}
+.art{position:absolute;inset:0 -9%;transform:skew(5deg);background:url(assets/fighters.png) var(--pos) center/500% 100%;filter:saturate(.83) brightness(.86);transition:filter .3s,scale .35s}
 .card:is(.active,:hover) .art{filter:none;scale:1.035}
 .frame:after{content:'';position:absolute;inset:0;background:linear-gradient(transparent 43%,#06071133 55%,#06070fe8 86%,#080911)}
 .active .frame:after{background:linear-gradient(transparent 45%,#08071144 61%,#170610eb 89%,#27050e)}
 .badge{position:absolute;top:0;left:0;width:3.9cqw;height:3.5cqw;display:grid;place-items:center;background:var(--red);clip-path:polygon(0 0,100% 0,72% 100%,0 100%);padding-right:.6cqw;font-size:1.4cqw}
 .card:not(.active) .badge{display:none}
 .cardText{position:absolute;left:10%;right:0;bottom:6%;transform:skew(5deg);color:#fff}
-.cardText b{display:block;font-size:3.04cqw;line-height:1;letter-spacing:-.016em;text-shadow:0 2px 4px #0005}
+.cardText b{display:block;font-size:2.87cqw;line-height:1;letter-spacing:-.016em;text-shadow:0 2px 4px #0005}
 .cardText small{display:block;margin:.58em 0 1.18em;color:var(--accent);font-size:1.01cqw}
 small,.sub{font:bold clamp(11px,1cqw,16px)/1.1 Barlow,sans-serif;text-transform:uppercase;letter-spacing:.14em;color:#a7a9bb}
 .difficulty{display:flex;gap:.52cqw;margin-left:.17cqw}
@@ -56,7 +56,7 @@ small,.sub{font:bold clamp(11px,1cqw,16px)/1.1 Barlow,sans-serif;text-transform:
 .cleared{position:absolute;right:.8em;top:.8em;color:#ffcf67;filter:drop-shadow(1px 1px 4px black)}
 #loadout{margin-top:3.5cqw;border:1px solid var(--line);background:linear-gradient(110deg,#1c2632ed,#10121cf5 32%,#12131cee);padding:1.7cqw 2cqw;min-height:9.5cqw;position:relative;border-radius:6px;box-shadow:0 8px 32px #0005}
 .pilot{width:24%;padding-left:10cqw}
-.avatar{position:absolute;inset:-1.55cqw auto 0 -.2cqw;width:12cqw;background:url(assets/hero.png) 1% 0/248% auto no-repeat;mask-image:linear-gradient(90deg,black 77%,transparent)}
+.avatar{position:absolute;left:2cqw;width:7cqw;aspect-ratio:1;background:radial-gradient(#15688866,transparent 70%);display:grid;place-items:center;overflow:hidden;border-radius:50%}
 .pilot h2,#edit{font:2.45cqw/1 var(--type);margin-top:.42cqw}
 .kit{flex:1;border-left:1px solid var(--line);padding:0 3.1cqw;justify-content:space-between;gap:1.5cqw}
 #edit{font-size:2.05cqw}
@@ -102,7 +102,7 @@ main{width:92vw}.kit{padding:0 2cqw}#loadout small{font-size:1.35cqw}#loadout{pa
 header{height:60px}.brand{font-size:25px}nav{gap:6px}nav button{height:33px;min-width:33px}#help{font-size:0;gap:0;padding:5px}
 main{margin:22px auto}h1{font-size:36px}.title{margin:0 1vw 20px}#info{font-size:11px;height:30px}
 #roster{flex-wrap:wrap;height:auto;min-height:0;gap:3vw 1.5vw;justify-content:center;transform:skew(-3deg)}
-.card{flex:0 0 31.5%;height:clamp(168px,47vw,250px)}.cardText b{font-size:5.6cqw}.cardText small{font-size:2cqw;letter-spacing:.05em}.difficulty em{width:1.65cqw;height:1.65cqw}.difficulty{gap:1.36cqw}.badge{width:8cqw;height:7cqw;font-size:3cqw}
+.card{flex:0 0 31.5%;height:clamp(168px,47vw,250px)}.cardText b{font-size:5cqw}.cardText small{font-size:2cqw;letter-spacing:.05em}.difficulty em{width:1.65cqw;height:1.65cqw}.difficulty{gap:1.36cqw}.badge{width:8cqw;height:7cqw;font-size:3cqw}
 #loadout{margin-top:6vw;flex-wrap:wrap;padding:4vw 3vw;gap:4vw 0}.pilot{width:37%;padding-left:16vw}.avatar{width:19vw;top:1vw;height:18vw;background-size:240% auto}#loadout small{font-size:2.3vw;letter-spacing:.05em}.pilot h2,#edit{font-size:4.2vw}.kit{padding:0 0 0 2vw}.tool{width:9.6vw}#begin{height:13vw;font-size:6vw;width:100%}.keys{display:none}footer{justify-content:center}#panel{padding:16px}
 }
 @media(orientation:landscape) and (max-height:540px){header{height:44px}nav button,#help{height:30px}.brand{font-size:24px}main{margin:10px auto;width:min(83vw,152vh)}#roster{min-height:0;height:46vh}h1{font-size:8vh}.title{margin-bottom:1.7cqw}#loadout{margin-top:2.5cqw}footer{display:none}}

@@ -2,7 +2,15 @@
 
 [Play the 3D boss arena](https://tchlin.github.io/rift-duel/)
 
-Pick any of five bosses. Each enters a second phase at half health. **Boss Intel** previews their attacks. Your best clear times and two editable gadget presets stay in this browser.
+Play as Doraemon in a single-player fan game. Choose a boss and open **Boss Intel** to preview its attacks. Your best clear times and two editable gadget presets stay in this browser.
+
+| Boss | Fight |
+| --- | --- |
+| Pain | The Deva Path is the main target. Five supporting bodies share his health. Interrupt restoration and escape Chibaku Tensei. |
+| Itachi Uchiha | Watch for crow feints, Amaterasu, Tsukuyomi and a red Susanoo with the Yata Mirror. |
+| Ulquiorra Cifer | Sidestep Cero. Murciélago and Segunda Etapa unlock at two-thirds and one-third health. |
+| Byakuya Kuchiki | Close the distance between petal volleys. Escape Gōkei and parry Senkei. |
+| Madara Uchiha | Avoid the fire blast, then dodge both meteors and the blue Susanoo's sword. |
 
 ## Controls
 
@@ -21,6 +29,8 @@ On touch devices use the virtual stick, action buttons and gadget icons. Landsca
 
 A blue warning means a parry is possible. Red attacks require an evade or enough distance. For incoming projectiles, time the parry to the projectile itself. Exhaust the boss's gold guard meter to open a window for extra damage. Heavy attacks and perfect parries drain guard quickly. A third hit with a heavy strike makes a stronger finisher.
 
+After a perfect dodge or parry, press heavy within one second to rush back in for a counterattack.
+
 ## Gadgets
 
 Click the preset name or an icon on the selection screen to edit. Select three gadgets in slot order for each preset. Switching presets keeps cooldowns.
@@ -37,7 +47,8 @@ Click the preset name or an icon on the selection screen to edit. Select three g
 Open `index.html` in a WebGL-capable browser. No build step or external asset requests are required. Run `node test.cjs` for deterministic combat tests. GitHub Pages serves the root of the main branch.
 
 * `combat.js` contains the duel simulation and boss patterns.
-* `arena.js` creates the 3D models, camera, environment and effects.
+* `fighters.js` builds and animates the 3D fighters.
+* `arena.js` handles the camera, environment and effects.
 * `ui.js` handles menus, controls, sound and local storage.
 
-The 3D models are generated in code. The character selection illustrations and night backdrop are AI-generated. The bundled Three.js library uses the [MIT license](vendor/three-LICENSE.txt). Barlow and Barlow Condensed use the [SIL Open Font License](assets/OFL.txt).
+This is an unofficial fan project. The boss portraits were adapted from character references with AI assistance. The night backdrop is AI-generated. The bundled Three.js library uses the [MIT license](vendor/three-LICENSE.txt). Barlow and Barlow Condensed use the [SIL Open Font License](assets/OFL.txt).

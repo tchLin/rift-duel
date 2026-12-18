@@ -35,6 +35,7 @@ article+article{height:clamp(6px,1.15vh,12px);padding:1px;width:73%}
 #touch button:active{background:#c52042;color:white}
 #ok:disabled{opacity:.45;cursor:default}
 #edit svg{width:100%;height:100%}
+#alert{max-width:96vw;white-space:normal}
 #alert{top:70%}
 #status{position:absolute;top:18%;right:5%;z-index:2;max-width:42%;text-align:right;pointer-events:none;color:#ffda91;text-transform:uppercase;font:bold clamp(11px,1vw,18px) Barlow;letter-spacing:.045em;text-shadow:1px 2px 3px black}
 #message{top:24%;left:6%;transform:none;font-size:clamp(20px,2.7vw,52px)}
@@ -47,3 +48,6 @@ article+article{height:clamp(6px,1.15vh,12px);padding:1px;width:73%}
 }
 @media(orientation:portrait){#bottom{bottom:24%}#message{top:27%}.meters{width:41%}#alert{top:61%}}
 @media(orientation:landscape) and (max-height:510px){#alert{top:63%}#status{top:20%}}
+
+.avatar{background:white}.avatar img{width:100%;height:100%;object-fit:cover;object-position:50% top;transform:scale(1.2);transform-origin:60% 8%}.pilot h2{font-size:2.12cqw}.card:nth-child(3) .cardText b{font-size:2.55cqw}.art{inset:0 -10%}.card:nth-child(2) .art,.card:nth-child(4) .art{scale:1.04}
+@media(max-width:680px) and (orientation:portrait){.avatar{top:4vw;height:14vw;width:14vw}.pilot h2{font-size:3.85vw}.card:nth-child(3) .cardText b{font-size:4.52cqw}}

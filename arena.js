@@ -113,209 +113,147 @@ function createArena(container){
  for(let i=0;i<embers.length;i++)embers[i]=Math.random()*32-16
  const embGeo=new T.BufferGeometry();embGeo.setAttribute('position',new T.BufferAttribute(embers,3))
  scene.add(new T.Points(embGeo,new T.PointsMaterial({size:.09,color:0xff7959,map:glowMap,transparent:true,depthWrite:false,blending:T.AdditiveBlending})))
- const white=0xf3f5ff,teal=0x03b6bd,orange=0xff5909,black=0x131622,steel=0x58647a
- function character(id){
-  const hero=id===-1,oni=id===0,mage=id===1,knight=id===2,ronin=id===3,sun=id===4
-  const base=group(scene),body=group(base,0,.9,0),head=group(body,0,.97,0)
-  const main=hero?teal:[0x891829,0x602793,0x1b2747,0xeeeeee,0xb16b19][id]
-  const trim=hero?white:knight?steel:bronze,hair=oni?white:sun?0xf7c785:mage?0x2d1542:black
-  const shine=hero?'!#59fff8':'!'+bosses[id].color
-  const shadow=mesh(base,new T.PlaneGeometry(2.7,1.65),new T.MeshBasicMaterial({color:0x000001,map:glowMap,transparent:true,opacity:.94,depthWrite:false}),0,.017,0)
-  shadow.rotation.x=-pi/2
-  const arms=[],legs=[],fists=[]
-  if(hero){
-   body.position.y=.61;head.position.y=.75
-   ball(body,white,0,.21,0,.34,.35,.3);ball(body,black,0,.16,-.1,.31,.29,.25)
-   box(body,teal,0,.26,-.31,.29,.28,.11);box(body,shine,0,.28,-.38,.16,.042,.04)
-   ball(body,white,0,-.035,-.34,.145,.145,.145)
-   ball(head,teal,0,.04,0,.51,.46,.46)
-   ball(head,white,0,-.09,.08,.49,.35,.45);ball(head,black,0,-.02,.23,.475,.322,.35)
-   gem(head,teal,0,.31,.33,.36,.24,.22)
-   for(let k of [-1,1]){
-    ball(head,shine,k*.18,-.02,.56,.062,.13,.032).rotation.z=k*-.27
-    for(let [x,r,c] of [[.45,.215,black],[.475,.18,white],[.512,.129,teal],[.55,.078,ink]])ball(head,c,k*x,0,0,.072,r,r)
-    const ear=group(head,k*.215,.34,-.12)
-    ear.rotation.set(-.64,0,-k*.29)
-    gem(ear,black,0,.37,0,.164,.57,.117);gem(ear,white,0,.4,-.01,.15,.56,.125)
-    gem(ear,teal,0,.36,-.05,.085,.43,.101)
-   }
-   cyl(body,orange,0,.5,0,.395,.38,.165,16)
-  }else{
-   let skin=sun?0x7d3923:0xffc9ab
-   cyl(body,main,0,.44,0,mage?.32:.44,.26,.77)
-   cyl(body,black,0,.12,0,.334,.365,.21)
-   for(let j of [-1,1])cyl(body,trim,0,.11+j*.079,0,.354,.36,.026)
-   gem(body,trim,0,.13,.356,.12,.14,.039)
-   cyl(body,main,0,-.19,0,.319,mage?.595:.478,mage||ronin?.83:.47,10)
-   if(mage||ronin)cyl(body,main,0,-.593,0,.48,.64,.48,12)
-   for(let j=0;j<4;j++){
-    if(!mage&&!ronin)cyl(body,j%2?main:black,0,.27+j*.132,0,.37+j*.029,.333+j*.025,.139,10)
-    else box(body,trim,0,.52,.365,.035,.66,.046).rotation.z=.54
-   }
-   cyl(body,trim,0,.822,0,.29,.35,.11)
-   ball(head,knight?main:skin,0,.12,0,.315,.364,.31)
-   if(knight){
-    cyl(head,main,0,.155,0,.369,.325,.496,8)
-    gem(head,steel,0,-.03,.21,.285,.31,.235)
-    gem(head,steel,0,.38,.3,.132,.43,.122)
-   }else{
-    ball(head,hair,0,.25,-.098,.38,.387,.367)
-    for(let j=0;j<13;j++){
-     let a=(j-6)*.395
-     spike(head,hair,[.22*sin(a),.38,-.19*cos(a)],[.56*sin(a),oni||sun?.42+.36*cos(a):-1.01,-.58*cos(a)-.235],.179)
-    }
-    for(let k of [-1,1]){
-     spike(head,hair,[k*.16,.44,.18],[k*.32,-.21,.27],.14)
-     spike(head,hair,[k*.26,.42,.15],[k*.03,.18,.339],.125)
-    }
-   }
-   if(oni||mage)ball(head,main,0,-.057,.17,.304,.218,.216)
-   if(sun)gem(head,hair,0,-.108,.185,.283,.296,.214)
-   for(let k of [-1,1]){
-    box(head,black,k*.13,.12,.289,.21,.069,.07).rotation.z=k*.19
-    box(head,shine,k*.134,.119,knight?.415:.329,knight?.32:.142,knight?.049:.035,.04).rotation.z=k*(knight?.4:.19)
-    if(oni){
-     spike(head,verm,[k*.228,.37,.093],[k*.444,.835,.19],.119)
-     spike(head,white,[k*.145,-.1,.33],[k*.201,.08,.416],.041)
-    }
-    if(knight||sun)spike(head,trim,[k*.234,.32,0],[k*.391,.748,.02],.118)
-    if(mage||ronin)gem(head,trim,k*.323,-.05,.149,.06,.22,.065)
-   }
-   if(sun||mage||ronin){
-    ring(head,trim,0,.33,-.18,sun?.65:.39,.028).rotation.x=0
-    gem(head,trim,0,.358,.342,.079,.156,.06)
-   }
-  }
-  for(let k of [-1,1]){
-   const arm=group(body,k*(hero?.325:.475),hero?.366:.699,0)
-   const fore=group(arm,0,hero?-.255:-.413,0),hand=group(fore,0,hero?-.23:-.435,0)
-   arms.push({arm,fore,hand});fists.push(hand)
-   ball(arm,black,0,-.145,0,.13,.237,.13)
-   if(hero)ball(arm,white,0,0,0,.147,.157,.17)
-   else for(let j=0;j<3;j++){
-    cyl(arm,main,0,.063-j*.121,0,.21,.271,.185,8)
-    cyl(arm,trim,0,.01-j*.121,0,.277,.274,.035,8)
-   }
-   cyl(fore,hero?teal:main,0,hero?-.113:-.193,0,.145,.183,hero?.236:.387,8)
-   cyl(fore,trim,0,hero?-.209:-.369,0,.182,.182,.055)
-   ball(hand,black,0,-.056,0,hero?.218:.146,hero?.215:.152,hero?.196:.149)
-   if(hero)for(let j=0;j<3;j++)box(hand,steel,(j-1)*.115,-.173,.083,.102,.122,.174)
-   let thigh=group(body,k*(hero?.177:.202),0,0),shin=group(thigh,0,hero?-.257:-.44,0)
-   legs.push({thigh,shin})
-   cyl(thigh,black,0,hero?-.12:-.215,0,.153,.129,hero?.253:.44)
-   cyl(shin,hero?white:main,0,hero?-.102:-.18,0,.157,.132,hero?.233:.346)
-   ball(shin,hero?teal:trim,0,-.03,.094,.139,.134,.102)
-   let bootY=hero?-.244:-.346
-   ball(shin,black,0,bootY,.092,.192,.136,.281)
-   box(shin,hero?teal:trim,0,bootY,.26,.288,.084,.127)
-  }
-  const scarf=group(body,0,hero?.491:.714,-.27)
-  for(let k of [-1,1]){
-   if(hero)gem(scarf,orange,k*.17,.03,-.37,.142,.076,k===1?.609:.448).rotation.y=-k*.41
-   else gem(scarf,main,k*.174,-.494,-.189,.384,.949,.124).rotation.x=.35
-  }
-  const weapon=group(fists[0])
-  if(!hero){
-   cyl(weapon,black,0,0,0,.052,.052,knight?2.6:.78)
-   cyl(weapon,trim,0,.342,0,.142,.142,.07)
-   if(mage){ball(weapon,shine,0,.653,0,.224,.224,.224);glow(weapon,bosses[id].color,0,.653,0,1.4)}
-   else if(sun){
-    cyl(weapon,trim,0,.64,0,.073,.073,1.29)
-    box(weapon,main,0,1.234,0,.507,.54,.915)
-    for(let k of [-1,1])box(weapon,trim,0,1.234,.38*k,.578,.6,.145)
-   }else if(knight)gem(weapon,shine,0,1.45,0,.158,.62,.133)
-   else{
-    box(weapon,white,0,1.013,0,.051,1.335,.13)
-    box(weapon,shine,0,1.013,.066,.044,1.34,.024)
-    spike(weapon,white,[0,1.67,0],[0,1.888,-.065],.066)
-   }
-  }
-  const aura=group(body,0,.41,-.24),halo=ring(aura,shine,0,.24,-.26,1.16,.018)
-  halo.rotation.x=0
-  for(let j=0;j<12;j++){
-   let a=j*tau/12
-   gem(aura,shine,1.16*sin(a),.24+1.16*cos(a),-.26,.054,j%2?.094:.238,.05).rotation.z=-a
-  }
-  if(knight)for(let k of [-1,1])for(let n=0;n<6;n++)spike(aura,n%2?shine:steel,[k*.23,.37,0],[k*(2.54-n*.205),1.6-n*.48,-.72],.192)
-  const shield=ball(base,new T.MeshBasicMaterial({color:0x54eaff,transparent:true,opacity:.16,depthWrite:false}),0,1,0,1.17,1.21,1.17)
-  const shieldR=ring(base,'!#9bfaff',0,1,.49,.918,.033);shieldR.rotation.x=0
-  return {base,body,head,legs,arms,scarf,weapon,aura,shield,shieldR,hero}
-
- }
- const player=character(-1),enemies=[],ghosts=[],missiles=[],fx=[]
+const {makeFighter,pose}=fighterStudio({T,scene,vec,put,group,texture,glowMap,glow})
+ const player=makeFighter(-1),enemies=[],ghosts=[],missiles=[],fx=[]
  let enemy,theta=0,first=true
- function pose(model,f,other,m){
-  const {base,body,head,legs,arms,scarf,weapon,aura,shield,shieldR,hero}=model
-  const t=m.time,w=hero?null:m.wind,wind=w?1-w.left/w.total:0
-  let run=sin(t*14)*f.speed,block=hero&&m.block,roll=hero&&m.dodge>0
-  let a=hero&&m.attack||{},frac=a.duration?1-m.lock/a.duration:0,swing=hero?sin(pi*frac):sin(pi*f.swing/.36)
-  let jump=w?.id==='dive'?sin(wind*pi)*1.85:0
-  base.position.set(f.x,0,f.z)
-  let aim=w?.id==='lance'?w.v:axis(f,other)
-  base.rotation.y=Math.atan2(aim.x,aim.z)
-  base.scale.setScalar(hero?1:1.15+(m.id===4?.12:0)+(m.phase?.11:0))
-  body.position.y=(hero?.625:.937)+.023*sin(t*4)+Math.abs(run)*.052+jump-(block?.145:0)
-  body.rotation.set(f.stun>0?.46:f.hit>0?-.21:roll?tau*m.dodge/.26:.065+f.speed*.14+swing*.18,hero?swing*(a.side||1)*.79:wind*-.84+swing*1.18,roll?-.32:wind*-.12)
-  if(roll)body.position.y+=.46
-  head.rotation.y=-body.rotation.y*.6
-  head.rotation.x=-.08+sin(t*3)*.035
-  scarf.rotation.x=sin(t*7)*.1+f.speed*.34;scarf.rotation.y=.25*sin(t*5)
-  for(let i=0;i<2;i++){
-   let k=i===0?-1:1,{arm,fore,hand}=arms[i],{thigh,shin}=legs[i]
-   let punch=hero&&a&&k===-a.side?swing:0
-   thigh.rotation.x=-.22-k*run*.68-(block?.53:0)-swing*.17;thigh.rotation.z=k*.205
-   shin.rotation.x=.39+Math.max(0,k*run)*.66+(block?.88:0)
-   arm.rotation.z=k*(block?.06:.27)
-   arm.rotation.x=block?-1.35:-.37+run*k*.31-punch*1.17
-   fore.rotation.x=block?-1.3:-1.09+punch*.93
-   hand.scale.setScalar(1+punch*(a.heavy?1:.31))
-   if(!hero&&i===0){
-    arm.rotation.x=-.51-wind*1.77-swing*.98;arm.rotation.z=-.52-wind*.6
-    fore.rotation.x=-.66+swing*.51;weapon.rotation.x=1.4+swing*1.34;weapon.rotation.z=.37
-   }
-  }
-  aura.visible=!hero&&m.phase;aura.rotation.z=m.id===2?0:t*.83
-  weapon.visible=!hero&&!m.disarm;weapon.scale.setScalar(m.weak?.52:1)
-  shield.visible=hero?block||m.dome>0||roll:m.counter>0
-  shieldR.visible=shield.visible
-  shield.material.color.set(hero?0x50efff:0xffb631)
- }
  const warnMat=new T.MeshBasicMaterial({color:0xff3552,transparent:true,opacity:.28,depthWrite:false,side:T.DoubleSide})
  const warning=mesh(scene,new T.CircleGeometry(1,64),warnMat,0,.036,0);warning.rotation.x=-pi/2
  const border=ring(scene,'!#ff3858',0,.052,0,1,.014)
  const path=box(scene,warnMat,0,.05,0,2.2,.05,10)
  const meteor=group(scene)
- ball(meteor,'!#ff812c',0,0,0,1,1,1);glow(meteor,0xff783d,0,0,0,6)
- const marker=gem(scene,'!#ffffff',0,3,0,.092,.188,.092)
+ function rockGeometry(detail){
+  const g=new T.IcosahedronGeometry(1,detail),v=g.getAttribute('position')
+  const colors=[]
+  for(let j=0;j<v.count;j++){
+   let x=v.getX(j),y=v.getY(j),z=v.getZ(j)
+   const noise=sin(7*x+2*z)*cos(6*y-x)+sin(14*z+9*x-6*y)*.32
+   const r=1+.126*noise
+   v.setXYZ(j,x*r,y*r,z*r)
+   const fracture=Math.pow(Math.max(0,.95-Math.abs(noise+.4)),7)
+   colors.push(.1+fracture*3.5,.033+fracture*.7,.019+fracture*.05)
+  }
+  g.setAttribute('color',new T.Float32BufferAttribute(colors,3))
+  g.computeVertexNormals()
+  return g
+ }
+ const hotRock=rockGeometry(15),rockMat=new T.MeshPhongMaterial({vertexColors:true,flatShading:true,emissive:0x581402})
+ mesh(meteor,hotRock,rockMat,0,0,0);glow(meteor,0xff590d,0,0,0,6)
+ const corona=group(meteor)
+ for(let i=0;i<32;i++){
+  const a=tau*i/32
+  const j=gem(corona,i%3?'!#ff6116':'!#ffbe4d',1.13*sin(a),.53,1.13*cos(a),.105,.61+sin(9*i)*.44,.118)
+  j.rotation.z=sin(i)*.23
+ }
+ const marker=gem(scene,'!#ffffff',0,3,0,.065,.116,.065)
+ const beam=group(scene)
+ const beamShell=box(beam,warnMat,0,0,0,1,1,1)
+ const beamCore=ball(beam,'!#ffffff',0,0,0,.18,.24,.51)
+ const plume=glow(beam,0x23ffc9,0,0,-.45,1.1)
+ const swirl=group(scene)
+ const shards=new T.InstancedMesh(gemGeo,new T.MeshBasicMaterial({color:0xffaacc}),128)
+ const debris=rockGeometry(1),debrisMat=new T.MeshPhongMaterial({color:0x5c555a,flatShading:true})
+ const petalsMat=shards.material
+ shards.frustumCulled=false
+ scene.add(shards)
+ const spark=new T.Object3D()
+ const singularity=ball(scene,'!#0e0615',0,0,0,.45,.45,.45)
+ const gravityRing=ring(scene,'!#ff9351',0,0,0,.47)
+ const feathers=[]
+ for(let j=0;j<13;j++){
+  const bird=group(swirl);feathers.push(bird)
+  ball(bird,0x04050a,0,0,0,.077,.078,.19)
+  for(let k of [-1,1])gem(bird,0x05060c,k*.215,.052,0,.251,.038,.115)
+ }
+ function specials(m,w){
+  const t=m.time,b=m.b,progress=w?1-w.left/w.total:0
+  beam.visible=!!m.beam
+  if(beam.visible){
+   const ray=m.ray,flame=ray.id==='flame'
+   beam.position.set(ray.x+ray.v.x*ray.r/2,1.23,ray.z+ray.v.z*ray.r/2)
+   beam.rotation.y=Math.atan2(ray.v.x,ray.v.z)
+   beam.scale.set(ray.line*2*m.beam/.32,flame?2.3:1.1,ray.r)
+   beamCore.material=mat(ray.id==='oscuro'?'!#060710':flame?'!#fff2a1':'!#bdfff8')
+   beamShell.material=mat(flame?'!#f54f14':'!#04ae86')
+   beamShell.scale.set(.77,.4,1)
+   plume.material.color.set(flame?0xff5500:0x31ffdf)
+  }
+  swirl.visible=m.id===1&&!!m.fade
+  if(swirl.visible){
+   swirl.position.set(m.previous.x,0,m.previous.z)
+   feathers.forEach((o,i)=>{
+    let a=i*2.4+t,d=(.69-m.fade)*(i%4+2)
+    o.position.set(d*cos(a),.95+d,d*sin(a));o.rotation.y=-a
+    o.children[1].rotation.z=sin(i+t*19);o.children[2].rotation.z=-sin(i+t*19)
+   })
+  }
+  const gravity=w?.id==='nova',flames=w?.id==='fire',flowers=m.id===3
+  singularity.visible=gravityRing.visible=gravity
+  if(gravity){
+   singularity.position.set(w.x,2.9,w.z)
+   gravityRing.position.copy(singularity.position);gravityRing.quaternion.copy(cam.quaternion)
+  }
+  shards.visible=gravity||flames||flowers
+  if(!shards.visible)return
+  shards.geometry=gravity?debris:gemGeo
+  shards.material=gravity?debrisMat:petalsMat
+  petalsMat.color.set(flames?0x0a0312:0xff8eba)
+  const cx=w?.spot?w.x:b.x,cz=w?.spot?w.z:b.z
+  shards.count=flowers?128:50
+  for(let i=0;i<shards.count;i++){
+   const a=t*(1+i%5*.31)+i*2.4,k=(i*73%109)/109
+   let r=(1+k)*(m.phase?2:1),y=1.34+sin(a*2)*.83
+   if(flames){r=k*2.4;y=.29; spark.scale.set(.13,.25+.6*progress+.3*sin(a*5),.13)}
+   else if(gravity){r=4*(1-progress)+.55+k;y=progress*2.7+k;spark.scale.setScalar(.052+.197*k)}
+   else{if(w?.id==='cage')r=w.r*(1-progress*.72);spark.scale.set(.038,.114,.028)}
+   spark.position.set(cx+sin(a)*r,y,cz+cos(a)*r)
+   spark.rotation.set(flames?0:a,a*2,flames?.17*sin(a):a*4)
+   spark.updateMatrix();shards.setMatrixAt(i,spark.matrix)
+  }
+  shards.instanceMatrix.needsUpdate=true
+ }
  function warnings(m){
   const w=m.wind,b=m.b
-  marker.visible=w?.id!=='dive'
-  marker.position.set(b.x,3.77+sin(m.time*4)*.08,b.z)
+  specials(m,w)
+  marker.visible=w?.id!=='dive'&&!(m.phase&&(m.id===1||m.id===4))
+  marker.position.set(b.x,2.97+sin(m.time*4)*.08,b.z)
   marker.material=mat(w?w.red?'!#ff3a52':'!#4cffff':'!#ffffff')
   warning.visible=border.visible=path.visible=meteor.visible=false
   for(const ghost of ghosts)ghost.visible=false
   if(!w)return
   const x=w.spot?w.x:b.x,z=w.spot?w.z:b.z,progress=1-w.left/w.total
   warnMat.color.set(w.red?0xff133a:0x20ccff);warnMat.opacity=.095+progress*.32
-  if(w.id==='lance'){
-   path.visible=true;path.position.set(x+5*w.v.x,.042,z+5*w.v.z);path.rotation.y=Math.atan2(w.v.x,w.v.z)
+  if(w.line){
+   path.visible=true;path.position.set(x+w.r*.5*w.v.x,.042,z+w.r*.5*w.v.z);path.rotation.y=Math.atan2(w.v.x,w.v.z)
+   path.scale.set(w.line*2,.04,w.r)
   }else if(w.r){
    warning.visible=border.visible=true
    for(let o of [warning,border]){o.position.set(x,.038,z);o.scale.setScalar(w.r)}
    border.material=marker.material;warning.scale.setScalar(w.r*progress)
   }
-  if(w.id==='meteor'||w.id==='eclipse'){
-   meteor.visible=true;meteor.position.set(x,1+(1-progress)*11,z)
+  if(w.id==='meteor'||w.id==='eclipse'||w.id==='lanza'){
+   const spear=w.id==='lanza'
+   corona.visible=!spear
+   meteor.children[0].material=spear?mat('!#65ffca'):rockMat
+   meteor.children[0].geometry=spear?gemGeo:hotRock
+   meteor.children[0].rotation.set(spear?0:m.time,m.time*1.2,0)
+   meteor.children[1].material.color.set(spear?0x4fffcc:0xff783d)
+   meteor.children[0].scale.set(spear?.09:1.24,spear?1.9:1.24,spear?.09:1.24)
+   meteor.visible=true;meteor.position.set(x,1+(1-progress)*6,z)
   }
-  let count={cage:14,mirror:5,nova:6,petals:9}[w.id]||0
+  let count={cage:16,mirror:5,senkei:22,pack:5}[w.id]||0
   for(let j=0;j<count;j++){
    const o=ghosts[j]??=gem(scene,'!#ffffff',0,0,0,.13,.59,.13)
    let a=j*tau/count+m.time*2,r=(w.r||2)*(1-progress*.7)
    o.material=mat('!'+m.cfg.color);o.visible=true;o.position.set(x+sin(a)*r,.85+progress+sin(a*3)*.35,z+cos(a)*r)
-   o.rotation.z=w.id==='petals'?a:0
+   o.rotation.z=w.id==='mirror'?a:0
   }
  }
- const sliceGeo=new T.RingGeometry(.83,1,39,1,-.66,3.14)
+ const sliceGeo=new T.RingGeometry(.83,1,48,1,-.66,3.14)
+ const points=sliceGeo.getAttribute('position')
+ for(let i=0;i<49;i++){
+  const scale=(1-.19*sin(i/48*pi))/.83
+  points.setXYZ(i,points.getX(i)*scale,points.getY(i)*scale,0)
+ }
  function effect(type,pos,color,radius){
   let burst=type==='burst',slice=type==='slice'
   let material=new T.MeshBasicMaterial({color,transparent:true,depthWrite:false,side:T.DoubleSide,blending:T.AdditiveBlending})
@@ -326,7 +264,10 @@ function createArena(container){
   }
   else{
    let o=slice?mesh(scene,sliceGeo,material,pos.x,1,pos.z):ring(scene,material,pos.x,.09,pos.z,1,.046)
-   if(slice){o.rotation.order='YXZ';o.rotation.set(pi*.4,Math.random()*tau,0)}
+   if(slice){
+    const model=pos===currentPlayer?player:enemy
+    o.rotation.order='YXZ';o.rotation.set(pi*.4,model.base.rotation.y-1.35,.24)
+   }
    objects.push(o)
   }
   flash.position.set(pos.x,1.4,pos.z);flash.color.set(color);flash.intensity=burst?6:12
@@ -344,13 +285,25 @@ function createArena(container){
    }
   }
  }
+ let currentPlayer
  function reset(i){
   if(enemy)enemy.base.visible=false
-  enemy=enemies[i]??=character(i);enemy.base.visible=true
+  const fresh=!enemies[i]
+  enemy=enemies[i]??=makeFighter(i);enemy.base.visible=true
   first=true;theta=0;effects(1);resize()
+  if(fresh){
+   // Prepare hidden release forms and instanced debris before combat starts.
+   renderer.compile(scene,cam)
+   if(i===0){
+    shards.geometry=debris;shards.material=debrisMat
+    renderer.compile(scene,cam)
+    shards.geometry=gemGeo;shards.material=petalsMat
+   }
+  }
  }
  function draw(m,dt){
   const {b,p}=m,t=m.time
+  currentPlayer=p
   pose(player,p,b,m);pose(enemy,b,p,m);warnings(m);effects(dt)
   for(let i=0;i<embers.length;i+=3)embers[i+1]=(embers[i+1]+16+dt*(.25+i%5*.22))%32-16
   embGeo.attributes.position.needsUpdate=true
@@ -366,7 +319,10 @@ function createArena(container){
   })
   let angle=Math.atan2(p.x-b.x,p.z-b.z),delta=Math.atan2(sin(angle-theta),cos(angle-theta))
   theta+=delta*(first?1:1-Math.exp(-dt*11))
-  const lift=m.wind?.id==='dive'?sin(pi*m.wind.left/m.wind.total):0
+  const rise=m.wind?.id==='dive'?sin(pi*m.wind.left/m.wind.total):0
+  const big=m.phase&&(m.id===1||m.id===4)
+  cam.userData.lift=T.MathUtils.damp(first?0:cam.userData.lift,big?.85:0,5,dt)
+  const lift=rise+cam.userData.lift
   const gap=dist(b,p),back=5.1+Math.min(gap*.16,2.1)+lift*3.5,side=cam.aspect<1?1.45:3.5
   cam.position.set(p.x+back*sin(theta)+side*cos(theta),2.58+Math.max(0,4-gap)*.46+lift*1.1,p.z+back*cos(theta)-side*sin(theta))
   let jitter=m.shake*(Math.random()-.5)

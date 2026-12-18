@@ -1,3 +1,4 @@
+
 const $=s=>document.querySelector(s)
 const icons={
  pad:'<path d="M7 5h10c3 0 4 4 5 11 0 4-3 4-6 0H8c-3 4-6 4-6 0C3 9 4 5 7 5Z M6 11h4M8 9v4M15 12h.2M18 10h.2"/>',
@@ -25,7 +26,7 @@ function art(i){return '<svg viewBox="0 0 64 64" fill="none" stroke="currentColo
 let prefs={}
 try{prefs=JSON.parse(localStorage.getItem("rift-v1"))||{}}catch{}
 let {sound=true,records={},kits=[[0,1,2],[3,4,5]],preset=0,selected=0}=prefs
-const presetNames=["Vanguard","Phantom"]
+const presetNames=["Offense","Support"]
 function save(){try{localStorage.setItem("rift-v1",JSON.stringify({sound,records,kits,preset,selected}))}catch{}}
 let audioCtx
 function tone(freq=560,duration=.09,end=270,gain=.06,type='sine'){
@@ -70,14 +71,14 @@ function popup(title,content,action,label='Got it',close=()=>modal.close()){
  if(!modal.open)modal.showModal()
 }
 function help(back){
- popup('Controls',`<p>Stay locked onto the boss. Chain light strikes into a heavy finisher. Empty their gold guard meter to stagger them and deal extra damage.</p>`+
+ popup('Controls',`<p>Chain light strikes into a heavy finisher. A perfect parry or dodge opens a one-second window for a rushing heavy counter. Empty their gold guard meter to stagger them and deal extra damage.</p>`+
  [['W A S D','Move and circle'],['J / Left click','Light punch · hold to chain'],['K / Right click','Heavy uppercut'],['F','Tap to parry · hold to guard'],['Space','Dodge in move direction'],['1 2 3','Use equipped gadgets'],['G','Switch preset'],['Esc','Pause']].map(([a,b])=>'<div class="row entry"><kbd>'+a+'</kbd>'+b+'</div>').join('')+
  '<p><strong style="color:var(--ice)">Blue</strong> attacks can be parried just before impact. <strong style="color:var(--red)">Red</strong> attacks break through guards. Dash as the warning bar fills.</p><p>On touchscreens, drag the left stick and tap the on-screen controls. Landscape works best.</p>',back,'Got it',back)
 }
 $('#help').onclick=()=>help()
 $('#info').onclick=()=>{
  let b=bosses[selected]
- popup(b.name,`<p class="sub" style="color:${b.color}">${b.title} · Difficulty ${b.rank}/5</p><p>${b.intel}</p><h3>Phase II · ${b.form}</h3><p>${b.second}</p><div class="row entry">Best clear <strong>${records[selected]?records[selected].toFixed(1)+' s':'Unbeaten'}</strong></div>`,start,'Start Battle')
+ popup(b.name,`<p class="sub" style="color:${b.color}">${b.title} · Difficulty ${b.rank}/5</p><p>${b.intel}</p><h3>Release · ${b.form}</h3><p>${b.second}</p><div class="row entry">Best clear <strong>${records[selected]?records[selected].toFixed(1)+' s':'Unbeaten'}</strong></div>`,start,'Start Battle')
 }
 function edit(){
  let copy=kits.map(k=>k.slice()),idx=preset
@@ -116,8 +117,8 @@ function start(){
  }
  match=new Duel(selected,(...a)=>world.effect(...a),tone)
  $('#right b').textContent=bosses[selected].name
- drawPowers();state='play';last=performance.now()
- updateHud();world.draw(match,0)
+ drawPowers();state='play'
+ updateHud();world.draw(match,0);last=performance.now()
 }
 $('#begin').onclick=start
 function clearKeys(){keys.clear();stick.x=stick.y=0;$('#stick div').style.transform='none'}
@@ -189,24 +190,25 @@ function updateHud(){
  const bars=document.querySelectorAll(side+' u')
  bars[0].style.width=100*f.hp/f.max+'%';bars[1].style.width=f.guard+'%'
  }
- $('#left span').textContent=Math.ceil(m.p.hp)+' HP'
- $('#right span').textContent=(m.phase?'II':'I')+' · '+Math.ceil(b.hp)+' HP'
+ setLabel($('#left span'),Math.ceil(m.p.hp)+' HP')
+ setLabel($('#right span'),(m.finalForm?'III':m.phase?'II':'I')+' · '+Math.ceil(b.hp)+' HP')
  const effects=[
   [m.disarm,'Disarmed'],[m.weak,'Weakened'],[m.seal,'Time seal'],[m.dome,'Guard dome'],
-  [b.stun,'Staggered'],[m.counter,'Counter stance']
+  [b.stun,'Staggered'],[m.counter,m.id===1?'Yata Mirror':'Counter stance'],[m.slow,'Tsukuyomi']
  ]
- $('#status').textContent=effects.filter(([t])=>t>0).map(([t,label])=>label+' '+Math.ceil(t)+'s').join('  ·  ')
+ setLabel($('#status'),effects.filter(([t])=>t>0).map(([t,label])=>label+' '+Math.ceil(t)+'s').join('  ·  '))
  const a=$('#alert'),w=m.wind
  a.hidden=!w
- if(w){a.textContent=w.name+'  ·  '+(w.red?'Dodge':'Parry');a.style.color=w.red?'#ff4c5e':'#65edff';a.style.setProperty('--fill',100*(1-w.left/w.total)+'%')}
- $('#message').textContent=m.noticeT>0?m.notice:''
- $('#combo').textContent=m.combo>1?m.combo+' HITS':''
+ if(w){setLabel(a,w.name+'  ·  '+(w.id==='restore'?'Interrupt':w.red?'Dodge':'Parry'));a.style.color=w.red?'#ff4c5e':'#65edff';a.style.setProperty('--fill',100*(1-w.left/w.total)+'%')}
+ setLabel($('#message'),m.noticeT>0?m.notice:'')
+ setLabel($('#combo'),m.riposte>0?'Heavy counter':m.combo>1?m.combo+' HITS':'')
  document.querySelectorAll('#powers .tool').forEach((el,j)=>{
  let cd=m.cd[kits[preset][j]]
- el.querySelector('b').textContent=cd>0?cd.toFixed(1):''
+ setLabel(el.querySelector('b'),cd>0?cd.toFixed(1):'')
  el.disabled=cd>0
  })
 }
+function setLabel(el,text){if(el.textContent!==text)el.textContent=text}
 function loop(t){
  if(state==='play'){
  let dt=Math.min(.09,Math.max(0,(t-last)/1000));last=t
@@ -219,3 +221,4 @@ function loop(t){
  requestAnimationFrame(loop)
 }
 requestAnimationFrame(loop)
+
