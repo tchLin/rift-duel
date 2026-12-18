@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#090a10">
+<title>Rift Duel — Boss Arena</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="battle.css">
+<link rel="icon" href="assets/mark.svg">
+<script defer src="vendor/three.min.js"></script>
+<script defer src="arena.js"></script>
+<script defer src="combat.js"></script>
+<script defer src="ui.js"></script>
+</head>
+<body>
+<div class="scenery"></div><div id="embers"></div>
+<section id="menu">
+<header>
+  <div class="brand"><img src="assets/mark.svg" alt="">RIFT<span>DUEL</span></div>
+  <nav><button id="help"><i data-icon="pad"></i>Controls</button><button id="audio" aria-label="Toggle sound"></button><button id="expand" aria-label="Fullscreen"><i data-icon="expand"></i></button></nav>
+</header>
+<main>
+  <div class="title"><h1>Select <span>Boss</span></h1><button id="info"><i data-icon="info"></i>Boss Intel</button></div>
+  <div id="roster" aria-label="Choose your opponent"></div>
+  <section id="loadout">
+    <div class="pilot"><div class="avatar"></div><div><small>Your fighter</small><h2>Bolt</h2></div></div>
+    <div class="kit"><div><small>Gadget preset</small><button id="edit"><b id="presetName"></b><i data-icon="edit"></i></button></div>
+      <div id="tools"></div></div>
+    <button class="cta" id="begin">Start Battle<i data-icon="chev"></i></button>
+  </section>
+</main>
+<footer><div class="keys"><kbd>←</kbd><kbd>→</kbd> Select boss <kbd>G</kbd> Gadgets <kbd>Enter</kbd> Start battle</div><div class="progress"><i data-icon="cup"></i><span id="victories"></span> Defeated</div></footer>
+</section>
+<section id="game" hidden>
+  <div id="scene"></div>
+  <div id="hud">
+    <div class="meters" id="left"><div>Bolt <span></span></div><article><u></u></article><article><u></u></article></div>
+    <button id="pause" aria-label="Pause"><i data-icon="pause"></i></button>
+    <div class="meters" id="right"><div><b></b><span></span></div><article><u></u></article><article><u></u></article></div>
+  </div>
+  <div id="alert"></div><div id="message"></div><div id="combo"></div>
+  <div id="bottom"><button id="swap"></button><div id="powers"></div></div>
+  <div id="hints">J &nbsp; Light　 K &nbsp; Heavy　 F &nbsp; Guard　 Space &nbsp; Dodge</div>
+  <div id="touch"><div id="stick"><div></div></div><section><button data-act="KeyF">Guard</button><button data-act="Space">Dash</button><button data-act="KeyJ">Light</button><button data-act="KeyK">Heavy</button></section></div>
+</section>
+<dialog id="modal" aria-labelledby="modalTitle"><div id="panel"></div></dialog>
+</body></html>
